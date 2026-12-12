@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://chhg44ptoxjbt"]
+
+[ext_resource type="Script" uid="uid://cwgah23lqqcqk" path="res://Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://Ball.tscn" id="2_ball"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(760, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(40, 1320)
+
+[node name="Main" type="Node2D" unique_id=193031306]
+script = ExtResource("1_main")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1218580878]
+collision_mask = 0
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls" unique_id=338143623]
+position = Vector2(360, -20)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" unique_id=296997584]
+position = Vector2(-20, 640)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" unique_id=1029024036]
+position = Vector2(740, 640)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="BricksContainer" type="Node2D" parent="." unique_id=893470763]
+
+[node name="RopeLine" type="Line2D" parent="." unique_id=2130859672]
+width = 6.0
+default_color = Color(0.98, 0.85, 0.35, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AimLine" type="Line2D" parent="." unique_id=975685459]
+width = 3.0
+default_color = Color(1, 1, 1, 0.55)
+
+[node name="Ball" parent="." unique_id=2020366248 instance=ExtResource("2_ball")]
+position = Vector2(360, 1044)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=656756411]
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=803524093]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 700.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 20
+text = "Povuci kanap nadole da ispališ lopticu"
+horizontal_alignment = 1
